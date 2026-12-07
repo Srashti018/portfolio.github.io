@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Srashti Arabale — Backend &amp; AI Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #F9F8F6;
+            --bg-subtle: #F2EFE9;
+            --surface-card: #FFFFFF;
+            --forest: #14532D;
+            --forest-hover: #0F3F22;
+            --forest-soft: rgba(20, 83, 45, 0.08);
+            --amber: #B45309;
+            --amber-soft: rgba(180, 83, 9, 0.09);
+            --text-primary: #18181B;
+            --text-body: #3F3F46;
+            --text-muted: #71717A;
+            --border-subtle: #E5E2DC;
+            --border-strong: #CFC9BE;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-body);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.65;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sticky Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(249, 248, 246, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0.95rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--forest);
+            text-decoration: none;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #16A34A;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.77rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.11em;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--forest);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 1.5rem 5rem;
+        }
+
+        section {
+            padding: 4.5rem 0 0.5rem;
+        }
+
+        .eyebrow {
+            color: var(--amber);
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            margin-bottom: 0.7rem;
+            display: block;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.015em;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.85rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        h2 {
+            font-size: 1.95rem;
+            color: var(--forest);
+            line-height: 1.2;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 4.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hero-subtitle {
+            font-size: 1.08rem;
+            color: var(--text-body);
+            max-width: 760px;
+            margin-bottom: 1.65rem;
+        }
+
+        .contact-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 2rem;
+        }
+
+        .copy-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-body);
+            font-size: 0.84rem;
+            font-weight: 500;
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .copy-pill:hover {
+            border-color: var(--forest);
+            color: var(--forest);
+        }
+
+        .copy-pill svg {
+            width: 14px;
+            height: 14px;
+            opacity: 0.75;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .btn-primary {
+            background-color: var(--forest);
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 0.81rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            padding: 0.85rem 1.5rem;
+            border-radius: 6px;
+            border: none;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--forest-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(20, 83, 45, 0.16);
+        }
+
+        .btn-outline {
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.81rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            padding: 0.85rem 1.45rem;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--forest);
+            color: var(--forest);
+            background-color: var(--forest-soft);
+        }
+
+        /* Key Metrics Strip */
+        .metrics-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2.75rem;
+        }
+
+        .metric-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 1.1rem 1.35rem;
+        }
+
+        .metric-value {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--forest);
+            line-height: 1.2;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 0.2rem;
+        }
+
+        /* Filter Pills */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.42rem 0.9rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--forest);
+            color: var(--forest);
+        }
+
+        .filter-btn.active {
+            background: var(--forest);
+            border-color: var(--forest);
+            color: #FFFFFF;
+        }
+
+        /* Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 2px 10px rgba(24, 24, 27, 0.03);
+            border-radius: 8px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--forest);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(24, 24, 27, 0.06);
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.85rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .card h3 {
+            font-size: 1.32rem;
+            color: var(--text-primary);
+        }
+
+        .badge {
+            font-size: 0.69rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--forest);
+            background-color: var(--forest-soft);
+            border: 1px solid rgba(20, 83, 45, 0.2);
+            padding: 0.24rem 0.65rem;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .badge-amber {
+            color: var(--amber);
+            background-color: var(--amber-soft);
+            border-color: rgba(180, 83, 9, 0.24);
+        }
+
+        .card-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 0.9rem;
+        }
+
+        .card ul {
+            padding-left: 1.15rem;
+            color: var(--text-body);
+            font-size: 0.93rem;
+        }
+
+        .card li {
+            margin-bottom: 0.45rem;
+        }
+
+        .card-footer {
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tech-tag {
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            background: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .repo-link {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--forest);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .repo-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .skill-box {
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            padding: 1.45rem;
+            border-radius: 8px;
+        }
+
+        .skill-box h4 {
+            color: var(--forest);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .skill-pills span {
+            font-size: 0.84rem;
+            color: var(--text-body);
+            background: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            padding: 0.28rem 0.68rem;
+            border-radius: 5px;
+        }
+
+        /* Education & Highlights */
+        .highlight-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 1.15rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .highlight-item:first-child {
+            padding-top: 0;
+        }
+
+        .highlight-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .highlight-title {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.98rem;
+        }
+
+        .highlight-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        /* Contact Form & Layout */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.72rem 0.9rem;
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.92rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--forest);
+            background: var(--surface-card);
+        }
+
+        /* Modal for Resume Preview */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            z-index: 200;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            max-width: 780px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .close-btn {
+            background: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 0.4rem 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--text-primary);
+            color: #FFFFFF;
+            padding: 0.7rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 300;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding-top: 3.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <span class="status-dot" title="Available for opportunities"></span>
+                Srashti Arabale
+            </a>
+            <nav>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education &amp; Honors</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <span class="eyebrow">B.E. Computer Science &amp; Engineering · Backend &amp; AI Software Developer</span>
+            <h1>Srashti Arabale</h1>
+            <p class="hero-subtitle">
+                Computer Science Engineering graduate (CGPA 8.98/10) specializing in backend software engineering,
+                RESTful API architecture, and database design. Experienced in developing scalable web applications and
+                microservices using Python, Flask, Django, SQL, and React.
+            </p>
+
+            <div class="contact-pills">
+                <button class="copy-pill"
+                    onclick="copyText('srashtiarabale009@gmail.com', 'Email copied to clipboard')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    srashtiarabale009@gmail.com
+                </button>
+                <button class="copy-pill" onclick="copyText('+91-9019999829', 'Phone number copied')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    +91-9019999829
+                </button>
+                <span class="copy-pill" style="cursor: default;">Chikodi, Belagavi, Karnataka</span>
+            </div>
+
+            <div class="cta-group">
+                <a href="Srashti_Arabale_Resume.pdf" download class="btn-primary">Download Resume (PDF)</a>
+                <button type="button" class="btn-outline" onclick="openResumeModal()">Quick Preview</button>
+                <a href="https://github.com/Srashti018" target="_blank" rel="noopener" class="btn-outline">GitHub</a>
+                <a href="https://linkedin.com/in/srashti-arabale-04506a29a" target="_blank" rel="noopener"
+                    class="btn-outline">LinkedIn</a>
+            </div>
+
+            <!-- Key Metrics Strip -->
+            <div class="metrics-strip">
+                <div class="metric-card">
+                    <div class="metric-value">8.98 / 10</div>
+                    <div class="metric-label">B.E. CSE CGPA (KLECET, VTU)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">2 Internships</div>
+                    <div class="metric-label">Python Full Stack &amp; Cybersecurity</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">State Level</div>
+                    <div class="metric-label">Volleyball &amp; Badminton Athlete</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">AI &amp; Backend</div>
+                    <div class="metric-label">Flask, Django, React &amp; Computer Vision</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <div class="section-head">
+                <h2>Selected Projects</h2>
+                <div class="filter-bar" role="tablist" aria-label="Filter projects">
+                    <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+                    <button class="filter-btn" onclick="filterProjects('ai', this)">AI &amp; Computer Vision</button>
+                    <button class="filter-btn" onclick="filterProjects('backend', this)">Backend &amp; APIs</button>
+                    <button class="filter-btn" onclick="filterProjects('web', this)">3D &amp; Full-Stack Web</button>
+                </div>
+            </div>
+
+            <div class="grid-2" id="project-grid">
+                <article class="card" data-category="ai backend">
+                    <div>
+                        <div class="card-header">
+                            <h3>AI-Powered Deception Grid</h3>
+                            <span class="badge badge-amber">Security &amp; ML</span>
+                        </div>
+                        <p class="card-meta">2025 · Intelligent Honeypot &amp; Threat Monitoring Platform</p>
+                        <ul>
+                            <li>Developed a high-throughput security monitoring platform featuring a Python Flask
+                                microservice backend.</li>
+                            <li>Integrated a Scikit-learn anomaly detection engine for real-time threat classification
+                                and risk assessment, containerized with Docker.</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tech-tags">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">Scikit-learn</span>
+                            <span class="tech-tag">React.js</span>
+                            <span class="tech-tag">Docker</span>
+                        </div>
+                        <a href="https://github.com/Srashti018" target="_blank" rel="noopener" class="repo-link">GitHub
+                            →</a>
+                    </div>
+                </article>
+
+                <article class="card" data-category="backend web">
+                    <div>
+                        <div class="card-header">
+                            <h3>EchoEats Order Backend</h3>
+                            <span class="badge">Full Stack</span>
+                        </div>
+                        <p class="card-meta">2026 · Voice-Enabled Order Processing Architecture</p>
+                        <ul>
+                            <li>Architected the voice-enabled order processing backend using Python, Django, and SQL
+                                with structured relational database schemas.</li>
+                            <li>Integrated third-party APIs and optimized database workflows through unit testing and
+                                SQL query tuning.</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tech-tags">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Django</span>
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">REST APIs</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="ai">
+                    <div>
+                        <div class="card-header">
+                            <h3>Virtual Mouse Using Hand Gestures</h3>
+                            <span class="badge">Computer Vision</span>
+                        </div>
+                        <p class="card-meta">2024 – 2025 · Touchless Human-Computer Interaction</p>
+                        <ul>
+                            <li>Built a real-time gesture-based virtual mouse using computer vision for smooth cursor
+                                control, clicks, and scrolling.</li>
+                            <li>Engineered low-latency hand landmark tracking pipelines combining OpenCV, MediaPipe, and
+                                PyAutoGUI.</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tech-tags">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">MediaPipe</span>
+                            <span class="tech-tag">PyAutoGUI</span>
+                        </div>
+                        <a href="https://github.com/Srashti018" target="_blank" rel="noopener" class="repo-link">GitHub
+                            →</a>
+                    </div>
+                </article>
+
+                <article class="card" data-category="web ai backend">
+                    <div>
+                        <div class="card-header">
+                            <h3>Smart 3D Learning with AI</h3>
+                            <span class="badge badge-amber">Interactive 3D</span>
+                        </div>
+                        <p class="card-meta">2025 · AI-Assisted Spatial Education Platform</p>
+                        <ul>
+                            <li>Engineered an interactive 3D learning platform utilizing RESTful APIs to connect a
+                                Python/Flask backend server with a dynamic web interface.</li>
+                            <li>Built responsive 3D visual modules using React and Three.js for immersive concept
+                                exploration.</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tech-tags">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Three.js</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience">
+            <div class="section-head">
+                <h2>Internships &amp; Experience</h2>
+            </div>
+            <div class="grid-2">
+                <article class="card">
+                    <div>
+                        <div class="card-header">
+                            <h3>Python Full Stack Development Intern</h3>
+                            <span class="badge">Jan 2026 – May 2026</span>
+                        </div>
+                        <p class="card-meta">QSpiders · Bengaluru</p>
+                        <ul>
+                            <li>Engineered backend services using Python, Django, and SQL, implementing robust REST APIs
+                                and normalized database schema designs.</li>
+                            <li>Architected the <em>EchoEats</em> voice-enabled order processing backend and optimized
+                                application workflows through debugging, unit testing, and SQL query tuning.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <div class="card-header">
+                            <h3>Cybersecurity Intern</h3>
+                            <span class="badge">Nov 2024 – Dec 2024</span>
+                        </div>
+                        <p class="card-meta">EdiGlobe</p>
+                        <ul>
+                            <li>Evaluated secure software development practices and system architectures to identify and
+                                remediate backend vulnerabilities.</li>
+                            <li>Strengthened system monitoring, debugging, and issue identification workflows in a
+                                cross-functional team environment.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section id="skills">
+            <div class="section-head">
+                <h2>Technical Stack</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h4>Languages</h4>
+                    <div class="skill-pills">
+                        <span>Python</span><span>SQL</span><span>JavaScript</span><span>C</span><span>HTML</span><span>CSS</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h4>Frameworks &amp; APIs</h4>
+                    <div class="skill-pills">
+                        <span>Django</span><span>Flask</span><span>React.js</span><span>RESTful
+                            APIs</span><span>Three.js</span><span>Microservices</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h4>AI, ML &amp; Computer Vision</h4>
+                    <div class="skill-pills">
+                        <span>Scikit-learn</span><span>OpenCV</span><span>MediaPipe</span><span>Streamlit</span><span>PyAutoGUI</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h4>DevOps &amp; Data Analytics</h4>
+                    <div class="skill-pills">
+                        <span>Docker</span><span>Git</span><span>GitHub</span><span>Power BI</span><span>Data
+                            Visualization</span><span>Data Science</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Achievements -->
+        <section id="education">
+            <div class="section-head">
+                <h2>Education, Certifications &amp; Honors</h2>
+            </div>
+            <div class="card">
+                <div class="highlight-item">
+                    <span class="highlight-title">B.E. in Computer Science &amp; Engineering — KLECET, Belagavi
+                        (VTU)</span>
+                    <span class="badge">CGPA: 8.98 / 10.0</span>
+                    <p class="highlight-desc">2022 – 2026 · Pre-University Education (PCMB) from K.L.E. Independent PU
+                        Science College, Chikodi (83%)</p>
+                </div>
+                <div class="highlight-item">
+                    <span class="highlight-title">Data Analytics &amp; Data Science Certifications</span>
+                    <span class="badge badge-amber">Certified</span>
+                    <p class="highlight-desc">Power BI for Beginners · Data Visualization with Power BI · Introduction
+                        to Data Science</p>
+                </div>
+                <div class="highlight-item">
+                    <span class="highlight-title">State-Level Athlete — Volleyball &amp; Badminton</span>
+                    <span class="badge badge-amber">State Level</span>
+                    <p class="highlight-desc">Represented at state-level tournaments in both Volleyball and Badminton
+                        alongside engineering academics.</p>
+                </div>
+                <div class="highlight-item">
+                    <span class="highlight-title">Leadership &amp; Hackathons — PRAXIS Event Host &amp; AetherGrid
+                        Hackathon</span>
+                    <span class="badge">Leadership</span>
+                    <p class="highlight-desc">Hosted PRAXIS technical/cultural events at KLECET and competed in the
+                        AetherGrid Hackathon.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="section-head">
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="card">
+                <div class="contact-grid">
+                    <div>
+                        <h3 style="margin-bottom: 0.75rem;">Let's Connect</h3>
+                        <p style="margin-bottom: 1.25rem; font-size: 0.94rem;">
+                            Open to software engineering, Python backend (Django/Flask), full-stack React, and AI/ML
+                            application development roles.
+                        </p>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.4rem;">
+                            <strong>Email:</strong> srashtiarabale009@gmail.com</p>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                            <strong>Phone:</strong> +91-9019999829</p>
+                        <div class="cta-group">
+                            <a href="https://github.com/Srashti018" target="_blank" rel="noopener"
+                                class="btn-outline">GitHub</a>
+                            <a href="https://linkedin.com/in/srashti-arabale-04506a29a" target="_blank" rel="noopener"
+                                class="btn-outline">LinkedIn</a>
+                        </div>
+                    </div>
+
+                    <form onsubmit="sendMailto(event)">
+                        <div class="form-group">
+                            <label for="senderName">Your Name</label>
+                            <input type="text" id="senderName" required placeholder="Recruiter / Hiring Manager Name" />
+                        </div>
+                        <div class="form-group">
+                            <label for="senderSubject">Subject</label>
+                            <input type="text" id="senderSubject" required
+                                placeholder="Backend / Full-Stack Developer Opportunity" />
+                        </div>
+                        <div class="form-group">
+                            <label for="senderMessage">Message</label>
+                            <textarea id="senderMessage" rows="3" required
+                                placeholder="Hi Srashti, we reviewed your portfolio..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Compose Email →</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Srashti Arabale · Built with Warm Alabaster &amp; Forest Ink · Hosted on GitHub Pages</p>
+    </footer>
+
+    <!-- Quick Resume Modal -->
+    <div class="modal-backdrop" id="resumeModal" onclick="if(event.target===this) closeResumeModal()">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3>Resume Summary — Srashti Arabale</h3>
+                <button class="close-btn" onclick="closeResumeModal()">Close ✕</button>
+            </div>
+            <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+                <strong>B.E. Computer Science &amp; Engineering</strong> · KLECET, Belagavi (VTU) · CGPA: 8.98/10
+                (2022–2026)
+            </p>
+            <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+                <strong>Core Skills:</strong> Python, SQL, JavaScript, C, Django, Flask, React.js, REST APIs,
+                Scikit-learn, OpenCV, MediaPipe, Three.js, Docker, Power BI.
+            </p>
+            <p style="font-size: 0.9rem; margin-bottom: 1.5rem;">
+                <strong>Key Highlights:</strong> Python Full Stack Intern at QSpiders Bengaluru (architected EchoEats
+                backend); Cybersecurity Intern at EdiGlobe; built AI-Powered Deception Grid (Flask/Scikit-learn/Docker),
+                Hand-Gesture Virtual Mouse, and Smart 3D Learning with AI; State-level Volleyball &amp; Badminton
+                player.
+            </p>
+            <div class="cta-group">
+                <a href="Srashti_Arabale_Resume.pdf" download class="btn-primary">Download Full PDF Resume</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">Copied to clipboard</div>
+
+    <script>
+        function copyText(text, message) {
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2200);
+            });
+        }
+
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('#project-grid .card').forEach(card => {
+                const categories = card.getAttribute('data-category');
+                if (category === 'all' || categories.includes(category)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function openResumeModal() {
+            document.getElementById('resumeModal').classList.add('open');
+        }
+
+        function closeResumeModal() {
+            document.getElementById('resumeModal').classList.remove('open');
+        }
+
+        function sendMailto(event) {
+            event.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const subject = document.getElementById('senderSubject').value.trim();
+            const message = document.getElementById('senderMessage').value.trim();
+            const body = `Hi Srashti,%0D%0A%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0ABest regards,%0D%0A${encodeURIComponent(name)}`;
+            window.location.href = `mailto:srashtiarabale009@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+        }
+    </script>
+
+</body>
+
+</html>
